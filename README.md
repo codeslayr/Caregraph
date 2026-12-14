@@ -2,6 +2,13 @@
 
 **CareGraph** is a local-first, guardrailed **Multi-Hop GraphRAG** clinical care navigator for post-discharge patients. It combines a **Neo4j** pharmacological knowledge graph, **PostgreSQL + pgvector** discharge document search, **Redis** semantic caching, and **100% local Ollama inference** (`qwen2.5:3b` + `nomic-embed-text`) at **$0.00 API cost**.
 
+> **Purpose:** CareGraph solves all **5 Core AI Engineering Problems** in a single end-to-end clinical system:
+> 1. **Context (Hybrid GraphRAG):** Multi-hop Neo4j pharmacological graph + pgvector section-aware discharge retrieval.
+> 2. **Cost & Latency (Semantic Routing & Caching):** RedisVL semantic cache (`>= 0.90` cosine threshold keyed by `med_profile_hash`) + deterministic fast-lane routing + 100% local Ollama inference (`$0.00` API cost).
+> 3. **Measurement (Automated CI/CD Evals):** 50-case golden clinical evaluation suite (`tests/verify_sprint5.py`) gating accuracy, recall, and grounding.
+> 4. **Guardrails (Dual-Layer Input/Output Firewalls):** Sub-10ms crisis bypass, prompt-injection blocking, PII redaction, Pydantic schema lock, exact-token dosage grounding, and cessation-policy checks.
+> 5. **Action (Deterministic Tool Loops):** LangGraph `Think -> Act -> Check` state machine with mandatory tool verification and vital/medication logging.
+
 - **Repository**: [github.com/codeslayr/Caregraph](https://github.com/codeslayr/Caregraph)
 - **Live Frontend (Vercel)**: [caregraph-phi.vercel.app](https://caregraph-phi.vercel.app/) *(connects to the FastAPI backend via `NEXT_PUBLIC_API_URL`)*
 
